@@ -212,7 +212,7 @@ Are you ready to begin your day?
 
 (change: ?textscroll&#39;s chars, via (t8n-delay:pos * 13) + (t8n:&#39;instant&#39;) + (t8n-skip:0.15s))
 (change:?laterblur, (t8n:&quot;blur&quot;)+(t8n-delay:1.6s))
-(change:?Llaterblur, (t8n:&quot;blur&quot;)+(t8n-delay:2.5s))</tw-passagedata><tw-passagedata pid="18" name="takeexam" tags="" position="825,750" size="100,100">(set: $result to (random: 1, 10))(if: $study &gt;= $result)[(set: $mood to $mood + 10)(set:$proud to true)](else:)[(set: $mood to $mood - 10)(set:$proud to false)](set: $energy to $energy - 10)(set: $time to $time - 10)(set:$eod to true)(set:$examed to true)
+(change:?Llaterblur, (t8n:&quot;blur&quot;)+(t8n-delay:2.5s))</tw-passagedata><tw-passagedata pid="18" name="takeexam" tags="" position="825,750" size="100,100">(set: $result to (random: 1, 10))(if: $study &gt; $result)[(set: $mood to $mood + 10)(set:$proud to true)](else:)[(set: $mood to $mood - 10)(set:$proud to false)](set: $energy to $energy - 10)(set: $time to $time - 10)(set:$eod to true)(set:$examed to true)
 |textscroll-&gt;[(if:$proud)[You walk away from the exam full of confidence in your results; you think you did well.](else:)[You walk away from the exam a little bummed out, you didn&#39;t do as well as you thought.]]
 
 |laterblur-&gt;[With your last class finished, what would you like to do?]
@@ -241,7 +241,7 @@ Are you ready to begin your day?
 |laterblur-&gt;[Good night **$name**.]
 
 
-|Llaterblur-&gt;[Would you like to try your day again? [[Yes-&gt;custom final]]] | [[Reset my character-&gt;custom1]]]
+|Llaterblur-&gt;[Would you like to try your day again? [[Yes-&gt;custom final]] | [[Reset my character-&gt;custom1]]]
 
 
 (change: ?textscroll&#39;s chars, via (t8n-delay:pos * 13) + (t8n:&#39;instant&#39;))
@@ -250,7 +250,7 @@ Are you ready to begin your day?
 
 |laterblur-&gt;[Good night **$name**!]
 
-|Llaterblur-&gt;[Would you like to try your day again? [[Yes-&gt;custom final]]] | [[Reset my character-&gt;custom1]]]
+|Llaterblur-&gt;[Would you like to try your day again? [[Yes-&gt;custom final]] | [[Reset my character-&gt;custom1]]]
 
 (change: ?textscroll&#39;s chars, via (t8n-delay:pos * 13) + (t8n:&#39;instant&#39;))
 (change:?laterblur, (t8n:&quot;blur&quot;)+(t8n-delay:1.6s))
